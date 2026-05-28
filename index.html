@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKES Lost & Found — Reuniting People with What Matters</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#f0f9f3',
+              100: '#dcf0e3',
+              200: '#bce0cb',
+              300: '#8ec7a8',
+              400: '#5aa87e',
+              500: '#368a5d',
+              600: '#256f49',
+              700: '#1d5939',
+              800: '#1a4830',
+              900: '#173c28',
+              950: '#0b2117',
+            },
+            amber: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+            }
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: {
+            tighter: '-0.04em',
+            tight: '-0.02em',
+          },
+          lineHeight: {
+            relaxed: '1.75',
+          },
+          boxShadow: {
+            'green-sm': '0 2px 8px 0 rgba(29, 89, 57, 0.12)',
+            'green-md': '0 8px 32px 0 rgba(29, 89, 57, 0.16)',
+            'green-lg': '0 20px 60px 0 rgba(29, 89, 57, 0.2)',
+            'card': '0 1px 3px rgba(0,0,0,0.05), 0 8px 24px rgba(29,89,57,0.08)',
+            'card-hover': '0 4px 8px rgba(0,0,0,0.06), 0 16px 40px rgba(29,89,57,0.14)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #FAFAF7; color: #0D1B0F; }
+    .font-display { font-family: 'Fraunces', Georgia, serif; }
+
+    /* Grain texture */
+    .grain::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    /* Nav blur */
+    .nav-glass {
+      background: rgba(250, 250, 247, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(29, 89, 57, 0.1);
+    }
+
+    /* Gradient hero bg */
+    .hero-bg {
+      background: #FAFAF7;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 70% 10%, rgba(54, 138, 93, 0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 10% 80%, rgba(29, 89, 57, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 30% 30% at 90% 90%, rgba(251, 191, 36, 0.07) 0%, transparent 50%);
+    }
+
+    /* Hero heading */
+    .hero-heading {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: #0D1B0F;
+    }
+
+    /* Pill badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(54, 138, 93, 0.1);
+      border: 1px solid rgba(54, 138, 93, 0.25);
+      color: #1d5939;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+    }
+
+    /* CTA button primary */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1d5939;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 28px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(29,89,57,0.3), 0 1px 3px rgba(29,89,57,0.2);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, background 0.15s ease;
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      background: #256f49;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(29,89,57,0.35), 0 2px 6px rgba(29,89,57,0.2);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(29,89,57,0.25);
+    }
+    .btn-primary:focus-visible {
+      outline: 3px solid rgba(54,138,93,0.5);
+      outline-offset: 3px;
+    }
+
+    /* CTA button secondary */
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: #1d5939;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 13px 26px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(29,89,57,0.35);
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s ease, background 0.15s ease;
+      text-decoration: none;
+    }
+    .btn-secondary:hover {
+      background: rgba(29,89,57,0.06);
+      border-color: rgba(29,89,57,0.6);
+      transform: translateY(-2px);
+    }
+    .btn-secondary:active { transform: translateY(0); }
+    .btn-secondary:focus-visible { outline: 3px solid rgba(54,138,93,0.5); outline-offset: 3px; }
+
+    /* Search bar */
+    .search-wrap {
+      background: #fff;
+      border: 1.5px solid rgba(29,89,57,0.15);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(29,89,57,0.1), 0 1px 4px rgba(0,0,0,0.04);
+      overflow: hidden;
+    }
+
+    /* Step card */
+    .step-card {
+      background: #fff;
+      border: 1px solid rgba(29,89,57,0.1);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(29,89,57,0.07);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+    .step-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.06), 0 20px 48px rgba(29,89,57,0.14);
+    }
+
+    /* Feature card */
+    .feature-card {
+      background: #fff;
+      border: 1px solid rgba(29,89,57,0.08);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 6px 20px rgba(29,89,57,0.06);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.06), 0 16px 40px rgba(29,89,57,0.12);
+    }
+
+    /* Item card */
+    .item-card {
+      background: #fff;
+      border: 1px solid rgba(29,89,57,0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 6px 20px rgba(29,89,57,0.07);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+    .item-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.07), 0 20px 48px rgba(29,89,57,0.15);
+    }
+
+    /* Testimonial card */
+    .testimonial-card {
+      background: #fff;
+      border: 1px solid rgba(29,89,57,0.1);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 8px 28px rgba(29,89,57,0.08);
+    }
+
+    /* Stats */
+    .stat-number {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #1d5939;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    /* Section heading */
+    .section-heading {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #0D1B0F;
+    }
+
+    /* Tag status */
+    .tag-lost { background: rgba(239,68,68,0.1); color: #b91c1c; border: 1px solid rgba(239,68,68,0.2); }
+    .tag-found { background: rgba(54,138,93,0.1); color: #1d5939; border: 1px solid rgba(54,138,93,0.2); }
+
+    /* Icon wrapper */
+    .icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(54,138,93,0.1);
+      color: #1d5939;
+      flex-shrink: 0;
+    }
+
+    /* Nav link */
+    .nav-link {
+      color: #3a4a3d;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .nav-link:hover { color: #1d5939; }
+    .nav-link:focus-visible { outline: 2px solid rgba(54,138,93,0.5); border-radius: 4px; }
+
+    /* Section separator */
+    .section-divider {
+      width: 48px;
+      height: 4px;
+      background: linear-gradient(90deg, #1d5939, #5aa87e);
+      border-radius: 2px;
+      margin: 0 auto 24px;
+    }
+
+    /* Image overlay */
+    .img-overlay {
+      background: linear-gradient(to top, rgba(13,27,15,0.7) 0%, rgba(13,27,15,0.2) 50%, transparent 100%);
+    }
+
+    /* CTA section bg */
+    .cta-bg {
+      background: linear-gradient(135deg, #0b2117 0%, #1d5939 60%, #256f49 100%);
+      background-image:
+        radial-gradient(ellipse 60% 80% at 90% 0%, rgba(54,138,93,0.3) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 5% 100%, rgba(251,191,36,0.08) 0%, transparent 50%),
+        linear-gradient(135deg, #0b2117 0%, #1d5939 60%, #256f49 100%);
+    }
+
+    /* Footer */
+    .footer-bg { background: #0D1B0F; }
+
+    /* Floating card in hero */
+    .float-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-card-2 { animation-delay: 1.5s; animation-duration: 5s; }
+    .float-card-3 { animation-delay: 0.8s; animation-duration: 4.5s; }
+
+    /* Mobile menu */
+    .mobile-menu { transition: opacity 0.2s ease, transform 0.2s ease; }
+    .mobile-menu.hidden { opacity: 0; pointer-events: none; transform: translateY(-8px); }
+
+    /* ── Modal ──────────────────────────────────────────────────── */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(13,27,15,0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: all; }
+
+    .modal-card {
+      background: #FAFAF7;
+      border-radius: 24px;
+      width: 100%; max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 80px rgba(13,27,15,0.35), 0 4px 16px rgba(13,27,15,0.15);
+      transform: translateY(24px) scale(0.97);
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(29,89,57,0.2) transparent;
+    }
+    .modal-backdrop.open .modal-card { transform: translateY(0) scale(1); }
+
+    /* Step transitions */
+    .modal-step { display: none; }
+    .modal-step.active { display: block; }
+
+    /* Category grid */
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 480px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .cat-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; padding: 14px 8px;
+      border: 1.5px solid rgba(29,89,57,0.12);
+      border-radius: 14px; cursor: pointer;
+      background: #fff;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.18s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.15s ease;
+      text-align: center;
+      -webkit-user-select: none; user-select: none;
+    }
+    .cat-item:hover { border-color: rgba(29,89,57,0.4); background: rgba(54,138,93,0.04); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(29,89,57,0.1); }
+    .cat-item.selected { border-color: #1d5939; background: rgba(29,89,57,0.06); box-shadow: 0 0 0 3px rgba(29,89,57,0.12), 0 4px 12px rgba(29,89,57,0.12); }
+    .cat-item .cat-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(54,138,93,0.1); color: #1d5939; flex-shrink: 0; transition: background 0.15s; }
+    .cat-item.selected .cat-icon { background: rgba(29,89,57,0.15); }
+    .cat-item span { font-size: 0.75rem; font-weight: 600; color: #374a3a; line-height: 1.2; }
+    .cat-item.selected span { color: #1d5939; }
+
+    /* Drop zone */
+    .drop-zone {
+      border: 2px dashed rgba(29,89,57,0.25);
+      border-radius: 16px;
+      padding: 32px 20px;
+      text-align: center;
+      cursor: pointer;
+      background: #fff;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      position: relative;
+    }
+    .drop-zone:hover, .drop-zone.dragging { border-color: #1d5939; background: rgba(29,89,57,0.03); }
+    .drop-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+
+    /* Image previews */
+    .preview-grid { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .preview-thumb {
+      position: relative; width: 80px; height: 80px; border-radius: 10px; overflow: hidden;
+      border: 1.5px solid rgba(29,89,57,0.15);
+      flex-shrink: 0;
+    }
+    .preview-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .preview-thumb .remove-thumb {
+      position: absolute; top: 3px; right: 3px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(13,27,15,0.7); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 0; border: none; padding: 0;
+      transition: background 0.15s;
+    }
+    .preview-thumb .remove-thumb:hover { background: rgba(185,28,28,0.85); }
+
+    /* Form inputs */
+    .form-field {
+      width: 100%;
+      border: 1.5px solid rgba(29,89,57,0.18);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      color: #0D1B0F;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .form-field::placeholder { color: #9ab0a0; }
+    .form-field:focus { border-color: #1d5939; box-shadow: 0 0 0 3px rgba(29,89,57,0.1); }
+    textarea.form-field { resize: vertical; min-height: 90px; line-height: 1.6; }
+
+    .form-label {
+      display: block; font-size: 0.82rem; font-weight: 600;
+      color: #1d5939; margin-bottom: 6px; letter-spacing: 0.02em;
+    }
+
+    /* Step dots */
+    .step-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(29,89,57,0.2); transition: all 0.2s ease; }
+    .step-dot.active { background: #1d5939; width: 24px; border-radius: 4px; }
+
+    /* Progress bar */
+    .progress-bar { height: 3px; background: rgba(29,89,57,0.12); border-radius: 2px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #1d5939, #5aa87e); border-radius: 2px; transition: width 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+
+    /* ── Find modal ─────────────────────────────────────────────── */
+    .find-cat-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 100px;
+      border: 1.5px solid rgba(29,89,57,0.18);
+      background: #fff; cursor: pointer;
+      font-size: 0.88rem; font-weight: 600; color: #374a3a;
+      transition: border-color 0.15s, background 0.15s, transform 0.18s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.15s;
+      -webkit-user-select: none; user-select: none;
+    }
+    .find-cat-chip:hover { border-color: rgba(29,89,57,0.45); background: rgba(54,138,93,0.04); transform: translateY(-1px); }
+    .find-cat-chip.active { border-color: #1d5939; background: rgba(29,89,57,0.07); color: #1d5939; box-shadow: 0 0 0 3px rgba(29,89,57,0.1); }
+    .find-cat-chip .chip-icon { width: 28px; height: 28px; border-radius: 8px; background: rgba(54,138,93,0.1); display: flex; align-items: center; justify-content: center; color: #1d5939; transition: background 0.15s; }
+    .find-cat-chip.active .chip-icon { background: rgba(29,89,57,0.15); }
+
+    /* Result card */
+    .find-result-card {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 14px; border-radius: 14px; border: 1px solid rgba(29,89,57,0.1);
+      background: #fff; cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.18s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .find-result-card:hover { border-color: rgba(29,89,57,0.3); box-shadow: 0 4px 16px rgba(29,89,57,0.1); transform: translateY(-2px); }
+    .find-result-img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: #e8f2ec; }
+    .find-empty { text-align: center; padding: 32px 0; color: #9ab0a0; }
+    .find-empty svg { margin: 0 auto 10px; display: block; opacity: 0.4; }
+
+    /* Scroll fade in */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+
+<body class="grain">
+
+  <!-- ── NAV ─────────────────────────────────────────────────────── -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group" aria-label="AKES Home">
+        <img src="brand_assets/akes_logo.png" alt="AKES Logo" class="h-9 w-auto transition-transform duration-200 group-hover:scale-105" />
+        <div>
+          <span class="block text-base font-semibold tracking-tight text-brand-900" style="font-family:'Fraunces',serif;letter-spacing:-0.02em;">AKES</span>
+          <span class="block text-xs text-brand-500 font-medium" style="margin-top:-2px;letter-spacing:0.04em;">LOST &amp; FOUND</span>
+        </div>
+      </a>
+
+      <!-- Desktop nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#recent-items" class="nav-link">Browse Items</a>
+        <a href="#about" class="nav-link">About</a>
+      </div>
+
+      <!-- Desktop CTA -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#" class="btn-secondary" style="padding:9px 20px;font-size:0.88rem;">Sign In</a>
+        <button class="btn-primary open-report-modal" style="padding:9px 20px;font-size:0.88rem;">
+          Report Item
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Mobile menu toggle -->
+      <button id="menu-toggle" class="md:hidden p-2 rounded-lg text-brand-700 hover:bg-brand-50 transition-colors" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="mobile-menu hidden md:hidden px-6 pb-5 space-y-1 border-t border-brand-100">
+      <a href="#how-it-works" class="block py-3 nav-link text-base border-b border-brand-50">How It Works</a>
+      <a href="#features" class="block py-3 nav-link text-base border-b border-brand-50">Features</a>
+      <a href="#recent-items" class="block py-3 nav-link text-base border-b border-brand-50">Browse Items</a>
+      <a href="#about" class="block py-3 nav-link text-base">About</a>
+      <div class="flex gap-3 pt-3">
+        <a href="#" class="btn-secondary flex-1 justify-center">Sign In</a>
+        <button class="btn-primary open-report-modal flex-1 justify-center">Report Item</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ──────────────────────────────────────────────────────── -->
+  <section class="hero-bg min-h-screen flex items-center pt-24 pb-16 overflow-hidden" id="hero">
+    <div class="max-w-7xl mx-auto px-6 w-full">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+        <!-- Left: Text -->
+        <div class="fade-in">
+          <div class="badge mb-6">
+            <span style="width:6px;height:6px;border-radius:50%;background:#368a5d;display:inline-block;"></span>
+            Trusted by 12,000+ Institutions
+          </div>
+          <h1 class="hero-heading mb-6">
+            Lost Something?<br />
+            <span style="color:#1d5939;">We'll Help You</span><br />
+            Find It Back.
+          </h1>
+          <p class="text-base text-brand-700 mb-8 max-w-md" style="line-height:1.75;font-size:1.05rem;">
+            AKES Lost &amp; Found is the fastest, most trusted platform for reporting, searching, and recovering lost items — in schools, campuses, offices, and communities.
+          </p>
+
+          <!-- Search bar -->
+          <div class="search-wrap mb-8 max-w-lg">
+            <div class="flex items-center p-2 gap-2">
+              <div class="flex-1 flex items-center gap-3 pl-3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#368a5d" stroke-width="2.5" class="flex-shrink-0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="text" placeholder="Search by item name, location, or date…" class="w-full bg-transparent text-sm outline-none placeholder-brand-400 text-brand-900 py-2" />
+              </div>
+              <button class="btn-primary" style="border-radius:10px;padding:11px 22px;font-size:0.88rem;white-space:nowrap;">
+                Search
+              </button>
+            </div>
+            <div class="flex gap-2 px-4 pb-3 flex-wrap">
+              <span class="text-xs text-brand-400 mr-1">Popular:</span>
+              <button class="text-xs text-brand-600 hover:text-brand-800 hover:underline transition-colors">iPhone</button>
+              <button class="text-xs text-brand-600 hover:text-brand-800 hover:underline transition-colors">Wallet</button>
+              <button class="text-xs text-brand-600 hover:text-brand-800 hover:underline transition-colors">Keys</button>
+              <button class="text-xs text-brand-600 hover:text-brand-800 hover:underline transition-colors">Backpack</button>
+              <button class="text-xs text-brand-600 hover:text-brand-800 hover:underline transition-colors">Laptop</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 flex-wrap">
+            <button class="btn-primary open-report-modal">
+              Report Lost Item
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <button class="btn-secondary open-find-modal">
+              Find Lost Item
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Visual -->
+        <div class="relative hidden lg:block fade-in" style="transition-delay:0.15s;">
+          <!-- Central circle / backdrop -->
+          <div class="relative mx-auto" style="width:440px;height:480px;">
+            <!-- Ambient glow -->
+            <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(54,138,93,0.15) 0%,transparent 70%);top:10%;transform:scale(1.2);"></div>
+
+            <!-- Main illustration card -->
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:240px;border-radius:24px;overflow:hidden;" class="float-card">
+              <div style="position:relative;height:160px;background:linear-gradient(135deg,#e8f5ee,#d1eadb);">
+                <img src="https://placehold.co/240x160/d1eadb/1d5939?text=📦" alt="Item" style="width:100%;height:100%;object-fit:cover;" />
+                <div class="img-overlay" style="position:absolute;inset:0;"></div>
+                <span class="tag-found" style="position:absolute;top:12px;left:12px;font-size:0.7rem;font-weight:700;border-radius:8px;padding:3px 10px;letter-spacing:0.04em;text-transform:uppercase;">Found</span>
+              </div>
+              <div style="padding:14px 16px;">
+                <p style="font-family:'Fraunces',serif;font-weight:600;font-size:0.95rem;color:#0D1B0F;margin-bottom:4px;">Blue Backpack</p>
+                <p style="font-size:0.78rem;color:#5a7560;">Library, 2nd Floor • Today</p>
+                <div style="display:flex;align-items:center;gap:6px;margin-top:10px;">
+                  <div style="width:22px;height:22px;border-radius:50%;background:#368a5d;display:flex;align-items:center;justify-content:center;">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+                  </div>
+                  <span style="font-size:0.75rem;font-weight:600;color:#1d5939;">Verified by Staff</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating card — notification -->
+            <div class="float-card float-card-2" style="position:absolute;top:5%;right:-10px;width:190px;padding:14px 16px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:36px;height:36px;border-radius:10px;background:rgba(54,138,93,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d5939" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                </div>
+                <div>
+                  <p style="font-size:0.75rem;font-weight:600;color:#0D1B0F;line-height:1.2;">Match Found!</p>
+                  <p style="font-size:0.68rem;color:#6b8a72;margin-top:2px;">Your iPhone 14 may have been found.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating card — stats -->
+            <div class="float-card float-card-3" style="position:absolute;bottom:5%;left:-20px;width:170px;padding:16px;">
+              <p style="font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700;color:#1d5939;letter-spacing:-0.04em;margin-bottom:2px;">94%</p>
+              <p style="font-size:0.75rem;color:#5a7560;font-weight:500;line-height:1.3;">Recovery rate<br/>this month</p>
+              <div style="display:flex;gap:3px;margin-top:10px;">
+                <div style="height:4px;flex:3;background:#1d5939;border-radius:2px;"></div>
+                <div style="height:4px;flex:0.5;background:#e0ece4;border-radius:2px;"></div>
+              </div>
+            </div>
+
+            <!-- Floating card — recent activity -->
+            <div class="float-card" style="position:absolute;top:55%;right:-30px;width:160px;padding:12px 14px;">
+              <p style="font-size:0.7rem;font-weight:600;color:#1d5939;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Recent Activity</p>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <div style="width:6px;height:6px;border-radius:50%;background:#22c55e;flex-shrink:0;"></div>
+                  <span style="font-size:0.7rem;color:#374a3a;">Keys returned</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <div style="width:6px;height:6px;border-radius:50%;background:#f59e0b;flex-shrink:0;"></div>
+                  <span style="font-size:0.7rem;color:#374a3a;">Wallet reported</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <div style="width:6px;height:6px;border-radius:50%;background:#22c55e;flex-shrink:0;"></div>
+                  <span style="font-size:0.7rem;color:#374a3a;">Laptop claimed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STATS BAR ───────────────────────────────────────────────── -->
+  <section style="background:#fff;border-top:1px solid rgba(29,89,57,0.08);border-bottom:1px solid rgba(29,89,57,0.08);">
+    <div class="max-w-7xl mx-auto px-6 py-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="fade-in">
+          <p class="stat-number">48,200+</p>
+          <p class="text-sm text-brand-500 mt-1 font-medium">Items Reported</p>
+        </div>
+        <div class="fade-in" style="transition-delay:0.1s;">
+          <p class="stat-number">91%</p>
+          <p class="text-sm text-brand-500 mt-1 font-medium">Recovery Rate</p>
+        </div>
+        <div class="fade-in" style="transition-delay:0.2s;">
+          <p class="stat-number">1,200+</p>
+          <p class="text-sm text-brand-500 mt-1 font-medium">Institutions</p>
+        </div>
+        <div class="fade-in" style="transition-delay:0.3s;">
+          <p class="stat-number">34 hrs</p>
+          <p class="text-sm text-brand-500 mt-1 font-medium">Avg. Return Time</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ────────────────────────────────────────────── -->
+  <section id="how-it-works" class="py-24 px-6" style="background:#FAFAF7;">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <div class="section-divider"></div>
+        <span class="badge mb-4">Simple Process</span>
+        <h2 class="section-heading mt-4 mb-4">How It Works</h2>
+        <p class="text-brand-600 max-w-xl mx-auto" style="font-size:1.05rem;line-height:1.75;">Three easy steps to reunite you with what matters most.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Step 1 -->
+        <div class="step-card fade-in text-center">
+          <div style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,rgba(54,138,93,0.15),rgba(54,138,93,0.05));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d5939" stroke-width="1.8"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="10"/></svg>
+          </div>
+          <div style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#1d5939;color:#fff;font-size:0.72rem;font-weight:700;margin-bottom:14px;">1</div>
+          <h3 style="font-family:'Fraunces',serif;font-size:1.25rem;font-weight:700;color:#0D1B0F;letter-spacing:-0.02em;margin-bottom:10px;">Report Your Item</h3>
+          <p style="font-size:0.9rem;line-height:1.7;color:#4a6b52;">Submit a quick report with photos, description, and last known location. Takes under 2 minutes.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card fade-in text-center" style="transition-delay:0.1s;">
+          <div style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(245,158,11,0.05));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </div>
+          <div style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#1d5939;color:#fff;font-size:0.72rem;font-weight:700;margin-bottom:14px;">2</div>
+          <h3 style="font-family:'Fraunces',serif;font-size:1.25rem;font-weight:700;color:#0D1B0F;letter-spacing:-0.02em;margin-bottom:10px;">Smart Matching</h3>
+          <p style="font-size:0.9rem;line-height:1.7;color:#4a6b52;">Our AI engine automatically cross-references reports and notifies you when a potential match is found.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card fade-in text-center" style="transition-delay:0.2s;">
+          <div style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,rgba(54,138,93,0.15),rgba(54,138,93,0.05));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d5939" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <div style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#1d5939;color:#fff;font-size:0.72rem;font-weight:700;margin-bottom:14px;">3</div>
+          <h3 style="font-family:'Fraunces',serif;font-size:1.25rem;font-weight:700;color:#0D1B0F;letter-spacing:-0.02em;margin-bottom:10px;">Reunite &amp; Recover</h3>
+          <p style="font-size:0.9rem;line-height:1.7;color:#4a6b52;">Coordinate secure pickup with the finder or your institution's lost &amp; found office. Done!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURES ────────────────────────────────────────────────── -->
+  <section id="features" style="background:#fff;padding:96px 24px;">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Left: heading -->
+        <div class="fade-in">
+          <div class="section-divider" style="margin:0 0 20px;"></div>
+          <span class="badge mb-5">Platform Features</span>
+          <h2 class="section-heading mt-4 mb-6">Everything You Need to Recover What's Lost</h2>
+          <p style="font-size:1.05rem;line-height:1.75;color:#4a6b52;margin-bottom:32px;">Built for institutions and individuals alike, AKES gives you the tools to manage lost &amp; found efficiently and at scale.</p>
+
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;align-items:flex-start;gap:14px;">
+              <div style="width:32px;height:32px;border-radius:8px;background:rgba(54,138,93,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d5939" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div>
+                <p style="font-weight:600;font-size:0.95rem;color:#0D1B0F;margin-bottom:3px;">AI-Powered Matching Engine</p>
+                <p style="font-size:0.88rem;line-height:1.65;color:#5a7560;">Automatically compares lost and found reports using image recognition and keyword similarity.</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:14px;">
+              <div style="width:32px;height:32px;border-radius:8px;background:rgba(54,138,93,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d5939" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div>
+                <p style="font-weight:600;font-size:0.95rem;color:#0D1B0F;margin-bottom:3px;">Real-Time Notifications</p>
+                <p style="font-size:0.88rem;line-height:1.65;color:#5a7560;">Get instant alerts via email or SMS when your item has a potential match or status update.</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:14px;">
+              <div style="width:32px;height:32px;border-radius:8px;background:rgba(54,138,93,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d5939" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div>
+                <p style="font-weight:600;font-size:0.95rem;color:#0D1B0F;margin-bottom:3px;">Institution Dashboard</p>
+                <p style="font-size:0.88rem;line-height:1.65;color:#5a7560;">Full admin panel for schools and organizations to manage inventory, claims, and analytics.</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:14px;">
+              <div style="width:32px;height:32px;border-radius:8px;background:rgba(54,138,93,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d5939" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div>
+                <p style="font-weight:600;font-size:0.95rem;color:#0D1B0F;margin-bottom:3px;">Secure Verification</p>
+                <p style="font-size:0.88rem;line-height:1.65;color:#5a7560;">Identity verification and ownership proof flow to ensure items are returned to rightful owners.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: feature cards grid -->
+        <div class="grid grid-cols-2 gap-4 fade-in" style="transition-delay:0.15s;">
+          <div class="feature-card">
+            <div class="icon-wrap mb-4">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h4 style="font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:#0D1B0F;margin-bottom:6px;">Instant Alerts</h4>
+            <p style="font-size:0.82rem;line-height:1.65;color:#5a7560;">Push, email, and SMS notifications the moment a match appears.</p>
+          </div>
+
+          <div class="feature-card" style="margin-top:20px;">
+            <div class="icon-wrap mb-4" style="background:rgba(245,158,11,0.1);color:#b45309;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h4 style="font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:#0D1B0F;margin-bottom:6px;">AI Matching</h4>
+            <p style="font-size:0.82rem;line-height:1.65;color:#5a7560;">Smart cross-referencing of lost and found submissions across your network.</p>
+          </div>
+
+          <div class="feature-card" style="margin-top:-20px;">
+            <div class="icon-wrap mb-4" style="background:rgba(99,102,241,0.1);color:#4f46e5;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </div>
+            <h4 style="font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:#0D1B0F;margin-bottom:6px;">QR Code Tags</h4>
+            <p style="font-size:0.82rem;line-height:1.65;color:#5a7560;">Tag valuables with QR stickers for instant identification when found.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon-wrap mb-4" style="background:rgba(239,68,68,0.08);color:#b91c1c;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h4 style="font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:#0D1B0F;margin-bottom:6px;">Secure Claims</h4>
+            <p style="font-size:0.82rem;line-height:1.65;color:#5a7560;">Verified identity flow ensures every item is returned to its rightful owner.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RECENT ITEMS ────────────────────────────────────────────── -->
+  <section id="recent-items" style="background:#FAFAF7;padding:96px 24px;">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 fade-in">
+        <div>
+          <div class="section-divider" style="margin:0 0 16px;"></div>
+          <h2 class="section-heading">Recently Posted Items</h2>
+          <p class="text-brand-500 mt-3" style="font-size:1rem;">Browse the latest lost &amp; found reports in your area.</p>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="btn-primary" style="padding:9px 20px;font-size:0.85rem;">All Items</button>
+          <button class="btn-secondary" style="padding:8px 18px;font-size:0.85rem;">Lost</button>
+          <button class="btn-secondary" style="padding:8px 18px;font-size:0.85rem;">Found</button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- Item 1 -->
+        <div class="item-card fade-in">
+          <div style="position:relative;height:160px;overflow:hidden;">
+            <img src="https://placehold.co/280x160/e8f2ec/1d5939?text=📱" alt="iPhone 14" style="width:100%;height:100%;object-fit:cover;" />
+            <div class="img-overlay" style="position:absolute;inset:0;"></div>
+            <span class="tag-lost" style="position:absolute;top:10px;left:10px;font-size:0.68rem;font-weight:700;border-radius:7px;padding:3px 10px;letter-spacing:0.04em;text-transform:uppercase;">Lost</span>
+          </div>
+          <div style="padding:16px;">
+            <h4 style="font-family:'Fraunces',serif;font-weight:700;font-size:1rem;color:#0D1B0F;margin-bottom:4px;">iPhone 14 Pro — Black</h4>
+            <p style="font-size:0.8rem;color:#5a7560;margin-bottom:10px;">Student Center, Ground Floor</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:0.75rem;color:#8aa890;">2 hours ago</span>
+              <button class="btn-primary" style="padding:6px 14px;font-size:0.75rem;border-radius:8px;">I Found It</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="item-card fade-in" style="transition-delay:0.08s;">
+          <div style="position:relative;height:160px;overflow:hidden;">
+            <img src="https://placehold.co/280x160/d4edda/1d5939?text=🎒" alt="Backpack" style="width:100%;height:100%;object-fit:cover;" />
+            <div class="img-overlay" style="position:absolute;inset:0;"></div>
+            <span class="tag-found" style="position:absolute;top:10px;left:10px;font-size:0.68rem;font-weight:700;border-radius:7px;padding:3px 10px;letter-spacing:0.04em;text-transform:uppercase;">Found</span>
+          </div>
+          <div style="padding:16px;">
+            <h4 style="font-family:'Fraunces',serif;font-weight:700;font-size:1rem;color:#0D1B0F;margin-bottom:4px;">Blue Jansport Backpack</h4>
+            <p style="font-size:0.8rem;color:#5a7560;margin-bottom:10px;">Library, Level 2</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:0.75rem;color:#8aa890;">5 hours ago</span>
+              <button class="btn-primary" style="padding:6px 14px;font-size:0.75rem;border-radius:8px;">It's Mine</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="item-card fade-in" style="transition-delay:0.16s;">
+          <div style="position:relative;height:160px;overflow:hidden;">
+            <img src="https://placehold.co/280x160/fef3c7/b45309?text=🔑" alt="Keys" style="width:100%;height:100%;object-fit:cover;" />
+            <div class="img-overlay" style="position:absolute;inset:0;"></div>
+            <span class="tag-found" style="position:absolute;top:10px;left:10px;font-size:0.68rem;font-weight:700;border-radius:7px;padding:3px 10px;letter-spacing:0.04em;text-transform:uppercase;">Found</span>
+          </div>
+          <div style="padding:16px;">
+            <h4 style="font-family:'Fraunces',serif;font-weight:700;font-size:1rem;color:#0D1B0F;margin-bottom:4px;">Key Bundle — Car + Home</h4>
+            <p style="font-size:0.8rem;color:#5a7560;margin-bottom:10px;">Parking Lot B, Gate 2</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:0.75rem;color:#8aa890;">Yesterday</span>
+              <button class="btn-primary" style="padding:6px 14px;font-size:0.75rem;border-radius:8px;">It's Mine</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="item-card fade-in" style="transition-delay:0.24s;">
+          <div style="position:relative;height:160px;overflow:hidden;">
+            <img src="https://placehold.co/280x160/e8e8f0/4f46e5?text=💻" alt="Laptop" style="width:100%;height:100%;object-fit:cover;" />
+            <div class="img-overlay" style="position:absolute;inset:0;"></div>
+            <span class="tag-lost" style="position:absolute;top:10px;left:10px;font-size:0.68rem;font-weight:700;border-radius:7px;padding:3px 10px;letter-spacing:0.04em;text-transform:uppercase;">Lost</span>
+          </div>
+          <div style="padding:16px;">
+            <h4 style="font-family:'Fraunces',serif;font-weight:700;font-size:1rem;color:#0D1B0F;margin-bottom:4px;">MacBook Pro 13" — Silver</h4>
+            <p style="font-size:0.8rem;color:#5a7560;margin-bottom:10px;">Cafeteria, Near Window</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:0.75rem;color:#8aa890;">2 days ago</span>
+              <button class="btn-primary" style="padding:6px 14px;font-size:0.75rem;border-radius:8px;">I Found It</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-10 fade-in">
+        <a href="#" class="btn-secondary" style="padding:12px 32px;">
+          View All Items
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ────────────────────────────────────────────── -->
+  <section style="background:#fff;padding:96px 24px;">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14 fade-in">
+        <div class="section-divider"></div>
+        <h2 class="section-heading mt-6 mb-4">Stories of Reunion</h2>
+        <p style="font-size:1.05rem;line-height:1.75;color:#5a7560;max-width:480px;margin:0 auto;">Real people, real recoveries. Here's what our community says.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="testimonial-card fade-in">
+          <div style="display:flex;gap:4px;margin-bottom:16px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p style="font-size:0.92rem;line-height:1.75;color:#374a3a;margin-bottom:20px;">"I lost my passport and student ID the day before an exam. AKES sent me a match notification within 3 hours. I couldn't believe how fast it worked!"</p>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="https://placehold.co/40x40/d1eadb/1d5939?text=FA" alt="Fatima A." style="width:40px;height:40px;border-radius:50%;object-fit:cover;" />
+            <div>
+              <p style="font-weight:600;font-size:0.88rem;color:#0D1B0F;">Fatima Al-Hassan</p>
+              <p style="font-size:0.78rem;color:#5a7560;">University Student</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-in" style="transition-delay:0.1s;">
+          <div style="display:flex;gap:4px;margin-bottom:16px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p style="font-size:0.92rem;line-height:1.75;color:#374a3a;margin-bottom:20px;">"As a school administrator, AKES has transformed how we manage our lost &amp; found. We've gone from chaotic boxes to a clean digital system. Recovery rates are up 60%."</p>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="https://placehold.co/40x40/dce9ff/4f46e5?text=SM" alt="Samuel M." style="width:40px;height:40px;border-radius:50%;object-fit:cover;" />
+            <div>
+              <p style="font-weight:600;font-size:0.88rem;color:#0D1B0F;">Samuel Mwangi</p>
+              <p style="font-size:0.78rem;color:#5a7560;">School Principal</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-in" style="transition-delay:0.2s;">
+          <div style="display:flex;gap:4px;margin-bottom:16px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p style="font-size:0.92rem;line-height:1.75;color:#374a3a;margin-bottom:20px;">"My daughter's asthma inhaler was lost during a field trip. The AKES app connected us with the teacher who found it within the hour. This system could save lives."</p>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="https://placehold.co/40x40/fde9d4/b45309?text=NK" alt="Nadia K." style="width:40px;height:40px;border-radius:50%;object-fit:cover;" />
+            <div>
+              <p style="font-weight:600;font-size:0.88rem;color:#0D1B0F;">Nadia Kariuki</p>
+              <p style="font-size:0.78rem;color:#5a7560;">Parent</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA BANNER ──────────────────────────────────────────────── -->
+  <section class="cta-bg" style="padding:96px 24px;" id="about">
+    <div class="max-w-5xl mx-auto text-center fade-in">
+      <span class="badge mb-6" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.85);">Get Started Today — It's Free</span>
+      <h2 style="font-family:'Fraunces',serif;font-weight:700;font-size:clamp(2.2rem,5vw,3.8rem);letter-spacing:-0.04em;line-height:1.08;color:#fff;margin:20px 0 20px;">
+        Stop Worrying.<br />Start Recovering.
+      </h2>
+      <p style="font-size:1.1rem;line-height:1.75;color:rgba(255,255,255,0.7);max-width:560px;margin:0 auto 40px;">
+        Join over 12,000 institutions and individuals using AKES to reunite people with their belongings every day.
+      </p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <button class="open-report-modal" style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1d5939;font-weight:600;font-size:1rem;padding:14px 30px;border-radius:12px;border:none;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,0.2);transition:transform 0.18s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.18s ease;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 32px rgba(0,0,0,0.3)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 20px rgba(0,0,0,0.2)'">
+          Report a Lost Item
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <a href="#" style="display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;font-weight:600;font-size:1rem;padding:14px 30px;border-radius:12px;border:1.5px solid rgba(255,255,255,0.35);text-decoration:none;transition:transform 0.18s cubic-bezier(0.34,1.56,0.64,1),background 0.15s ease;" onmouseover="this.style.transform='translateY(-2px)';this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.transform='';this.style.background='transparent'">
+          For Institutions
+        </a>
+      </div>
+
+      <!-- Logos row -->
+      <div style="margin-top:64px;border-top:1px solid rgba(255,255,255,0.12);padding-top:40px;">
+        <p style="font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:24px;">Trusted by institutions across the network</p>
+        <div style="display:flex;justify-content:center;align-items:center;gap:40px;flex-wrap:wrap;opacity:0.5;">
+          <span style="font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;color:#fff;letter-spacing:-0.02em;">Nairobi Academy</span>
+          <span style="font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;color:#fff;letter-spacing:-0.02em;">UniConnect</span>
+          <span style="font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;color:#fff;letter-spacing:-0.02em;">Westlands Hub</span>
+          <span style="font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;color:#fff;letter-spacing:-0.02em;">TechCampus</span>
+          <span style="font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;color:#fff;letter-spacing:-0.02em;">MediCare Group</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────────────────────── -->
+  <footer class="footer-bg" style="padding:64px 24px 32px;">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-10 mb-12">
+        <!-- Brand -->
+        <div class="md:col-span-1">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <img src="brand_assets/akes_logo.png" alt="AKES" style="height:36px;width:auto;filter:brightness(0) invert(1);opacity:0.85;" />
+            <div>
+              <span style="display:block;font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:#fff;letter-spacing:-0.02em;">AKES</span>
+              <span style="display:block;font-size:0.7rem;color:rgba(255,255,255,0.4);letter-spacing:0.08em;margin-top:-2px;">LOST &amp; FOUND</span>
+            </div>
+          </div>
+          <p style="font-size:0.85rem;line-height:1.75;color:rgba(255,255,255,0.5);margin-bottom:20px;">Reconnecting people with what matters most — one item at a time.</p>
+          <div style="display:flex;gap:10px;">
+            <a href="#" style="width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);transition:background 0.15s;" onmouseover="this.style.background='rgba(255,255,255,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'" aria-label="Twitter">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/></svg>
+            </a>
+            <a href="#" style="width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);transition:background 0.15s;" onmouseover="this.style.background='rgba(255,255,255,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'" aria-label="LinkedIn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" style="width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);transition:background 0.15s;" onmouseover="this.style.background='rgba(255,255,255,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'" aria-label="Instagram">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h5 style="font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:16px;">Platform</h5>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
+            <li><a href="#" style="font-size:0.88rem;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">Report Lost Item</a></li>
+            <li><a href="#" style="font-size:0.88rem;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">Submit Found Item</a></li>
+            <li><a href="#" style="font-size:0.88rem;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">Browse Items</a></li>
+            <li><a href="#" style="font-size:0.88rem;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">Track My Report</a></li>
+            <li><a href="#" style="font-size:0.88rem;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">QR Code Tags</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 style="font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:16px;">Institutions</h5>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
+            <li><a href="#" style="font-size:0.88rem;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">For Schools</a></li>
+            <li><a href="#" style="font-size:0.88rem;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">For Universities</a></li>
+            <li><a href="#" style="font-size:0.88rem;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">For Offices</a></li>
+            <li><a href="#" style="font-size:0.88rem;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">Admin Dashboard</a></li>
+            <li><a href="#" style="font-size:0.88rem;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 style="font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:16px;">Support</h5>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
+            <li><a href="#" style="font-size:0.88rem;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">Help Center</a></li>
+            <li><a href="#" style="font-size:0.88rem;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">Contact Us</a></li>
+            <li><a href="#" style="font-size:0.88rem;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">Privacy Policy</a></li>
+            <li><a href="#" style="font-size:0.88rem;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.35);">© 2026 AKES Lost &amp; Found. All rights reserved.</p>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.25);">Made with care for communities that care.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── FIND LOST ITEM MODAL ──────────────────────────────────── -->
+  <div id="find-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="find-modal-title">
+    <div class="modal-card" id="find-modal-card">
+
+      <!-- Header -->
+      <div style="padding:28px 28px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+        <div style="flex:1;">
+          <h2 id="find-modal-title" style="font-family:'Fraunces',serif;font-size:1.45rem;font-weight:700;color:#0D1B0F;letter-spacing:-0.03em;line-height:1.15;margin-bottom:4px;">Find a Lost Item</h2>
+          <p style="font-size:0.85rem;color:#5a7560;line-height:1.5;">Filter by category to browse reported items.</p>
+        </div>
+        <button id="find-modal-close" aria-label="Close" style="width:36px;height:36px;border-radius:10px;border:1.5px solid rgba(29,89,57,0.15);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#5a7560;flex-shrink:0;transition:background 0.15s,border-color 0.15s;" onmouseover="this.style.background='rgba(185,28,28,0.07)';this.style.borderColor='rgba(185,28,28,0.3)';this.style.color='#b91c1c'" onmouseout="this.style.background='#fff';this.style.borderColor='rgba(29,89,57,0.15)';this.style.color='#5a7560'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Search input -->
+      <div style="padding:20px 28px 0;">
+        <div style="display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid rgba(29,89,57,0.18);border-radius:12px;padding:10px 14px;transition:border-color 0.15s,box-shadow 0.15s;" id="find-search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5a7560" stroke-width="2.5" style="flex-shrink:0;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="find-search-input" type="text" placeholder="Search by name, colour, or detail…" style="flex:1;border:none;outline:none;font-size:0.9rem;color:#0D1B0F;background:transparent;font-family:'Inter',sans-serif;" />
+          <button id="find-search-clear" aria-label="Clear search" style="display:none;background:none;border:none;cursor:pointer;color:#9ab0a0;padding:0;line-height:0;transition:color 0.15s;" onmouseover="this.style.color='#b91c1c'" onmouseout="this.style.color='#9ab0a0'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category chips -->
+      <div style="padding:16px 28px 0;">
+        <p style="font-size:0.78rem;font-weight:600;color:#9ab0a0;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px;">Category</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;" id="find-cat-chips">
+
+          <button class="find-cat-chip active" data-find-cat="All">
+            <div class="chip-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </div>
+            All
+          </button>
+
+          <button class="find-cat-chip" data-find-cat="Bottles">
+            <div class="chip-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2h6M8 2v3.5C6 7 5 9 5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8c0-3-1-5-3-6.5V2"/><path d="M5 14h14"/></svg>
+            </div>
+            Bottles
+          </button>
+
+          <button class="find-cat-chip" data-find-cat="Swim Wear">
+            <div class="chip-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12c2-4 4-6 6-6s4 4 4 4 2-4 4-4 4 2 6 6"/><path d="M2 18c2-2 4-3 6-3s4 2 6 2 4-1 6-3"/></svg>
+            </div>
+            Swim Wear
+          </button>
+
+          <button class="find-cat-chip" data-find-cat="Sweaters">
+            <div class="chip-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg>
+            </div>
+            Sweaters
+          </button>
+
+          <button class="find-cat-chip" data-find-cat="Clothing">
+            <div class="chip-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 22 9 12 15 12 15 22"/><path d="M2 7h20M3 7v15h18V7M3 7 9 2h6l6 5"/></svg>
+            </div>
+            Clothing
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Divider + results count -->
+      <div style="padding:16px 28px 0;display:flex;align-items:center;justify-content:space-between;">
+        <p style="font-size:0.8rem;font-weight:600;color:#5a7560;" id="find-results-count">Showing all items</p>
+      </div>
+      <div style="margin:0 28px;height:1px;background:rgba(29,89,57,0.08);"></div>
+
+      <!-- Results list -->
+      <div id="find-results" style="padding:16px 28px 28px;display:flex;flex-direction:column;gap:10px;max-height:340px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(29,89,57,0.15) transparent;">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── REPORT LOST ITEM MODAL ────────────────────────────────── -->
+  <div id="report-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card" id="modal-card">
+
+      <!-- Header -->
+      <div style="padding:28px 28px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+        <div style="flex:1;">
+          <h2 id="modal-title" style="font-family:'Fraunces',serif;font-size:1.45rem;font-weight:700;color:#0D1B0F;letter-spacing:-0.03em;line-height:1.15;margin-bottom:4px;">Report a Lost Item</h2>
+          <p style="font-size:0.85rem;color:#5a7560;line-height:1.5;" id="modal-subtitle">Step 1 of 2 — Choose a category</p>
+        </div>
+        <button id="modal-close" aria-label="Close modal" style="width:36px;height:36px;border-radius:10px;border:1.5px solid rgba(29,89,57,0.15);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#5a7560;flex-shrink:0;transition:background 0.15s,border-color 0.15s;" onmouseover="this.style.background='rgba(185,28,28,0.07)';this.style.borderColor='rgba(185,28,28,0.3)';this.style.color='#b91c1c'" onmouseout="this.style.background='#fff';this.style.borderColor='rgba(29,89,57,0.15)';this.style.color='#5a7560'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Progress -->
+      <div style="padding:16px 28px 0;">
+        <div class="progress-bar"><div class="progress-fill" id="modal-progress" style="width:50%;"></div></div>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <div class="step-dot active" id="dot-1"></div>
+          <div class="step-dot" id="dot-2"></div>
+        </div>
+      </div>
+
+      <!-- ── Step 1: Category ──────────────────────────────────── -->
+      <div class="modal-step active" id="step-1" style="padding:24px 28px 28px;">
+        <p style="font-size:0.82rem;color:#5a7560;margin-bottom:16px;line-height:1.5;">Select the category that best describes your lost item.</p>
+
+        <div class="cat-grid" id="cat-grid">
+
+          <!-- Bottles -->
+          <div class="cat-item" data-category="Bottles" tabindex="0" role="button" aria-pressed="false">
+            <div class="cat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2h6M8 2v3.5C6 7 5 9 5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8c0-3-1-5-3-6.5V2"/><path d="M5 14h14"/></svg>
+            </div>
+            <span>Bottles</span>
+          </div>
+
+          <!-- Swim Wear -->
+          <div class="cat-item" data-category="Swim Wear" tabindex="0" role="button" aria-pressed="false">
+            <div class="cat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12c2-4 4-6 6-6s4 4 4 4 2-4 4-4 4 2 6 6"/><path d="M2 18c2-2 4-3 6-3s4 2 6 2 4-1 6-3"/></svg>
+            </div>
+            <span>Swim Wear</span>
+          </div>
+
+          <!-- Sweaters -->
+          <div class="cat-item" data-category="Sweaters" tabindex="0" role="button" aria-pressed="false">
+            <div class="cat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg>
+            </div>
+            <span>Sweaters</span>
+          </div>
+
+          <!-- Clothing -->
+          <div class="cat-item" data-category="Clothing" tabindex="0" role="button" aria-pressed="false">
+            <div class="cat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 22 9 12 15 12 15 22"/><path d="M2 7h20"/><path d="M3 7v15h18V7"/><path d="M3 7 9 2h6l6 5"/></svg>
+            </div>
+            <span>Clothing</span>
+          </div>
+
+        </div>
+
+        <!-- Validation message -->
+        <p id="cat-error" style="font-size:0.8rem;color:#b91c1c;margin-top:12px;display:none;">Please select a category to continue.</p>
+
+        <!-- Footer -->
+        <div style="display:flex;justify-content:flex-end;margin-top:24px;">
+          <button id="step1-next" class="btn-primary">
+            Continue
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Step 2: Image + Details ───────────────────────────── -->
+      <div class="modal-step" id="step-2" style="padding:24px 28px 28px;">
+
+        <!-- Selected category badge -->
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;">
+          <span style="font-size:0.8rem;color:#5a7560;">Category:</span>
+          <span id="selected-cat-badge" style="display:inline-flex;align-items:center;gap:5px;background:rgba(29,89,57,0.08);border:1px solid rgba(29,89,57,0.2);color:#1d5939;font-size:0.78rem;font-weight:700;padding:3px 12px;border-radius:100px;letter-spacing:0.03em;"></span>
+          <button id="change-cat-btn" style="font-size:0.78rem;color:#5a7560;background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:2px;" onmouseover="this.style.color='#1d5939'" onmouseout="this.style.color='#5a7560'">Change</button>
+        </div>
+
+        <!-- Image upload -->
+        <div style="margin-bottom:20px;">
+          <label class="form-label">Photos <span style="font-weight:400;color:#9ab0a0;">(optional, up to 3)</span></label>
+          <div class="drop-zone" id="drop-zone">
+            <input type="file" id="file-input" accept="image/*" multiple aria-label="Upload photos" />
+            <div id="drop-zone-content">
+              <div style="width:48px;height:48px;border-radius:14px;background:rgba(54,138,93,0.1);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d5939" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <p style="font-size:0.88rem;font-weight:600;color:#1d5939;margin-bottom:4px;">Drop photos here or click to browse</p>
+              <p style="font-size:0.78rem;color:#9ab0a0;">JPG, PNG or WEBP · Max 5 MB each</p>
+            </div>
+            <div class="preview-grid" id="preview-grid" style="display:none;justify-content:center;"></div>
+          </div>
+        </div>
+
+        <!-- Item name -->
+        <div style="margin-bottom:16px;">
+          <label class="form-label" for="item-name">Item name <span style="color:#b91c1c;">*</span></label>
+          <input id="item-name" type="text" class="form-field" placeholder="e.g. Blue Speedo swim shorts" maxlength="80" />
+          <p id="name-error" style="font-size:0.78rem;color:#b91c1c;margin-top:5px;display:none;">Please enter a name for your item.</p>
+        </div>
+
+        <!-- Description -->
+        <div style="margin-bottom:16px;">
+          <label class="form-label" for="item-desc">Description <span style="font-weight:400;color:#9ab0a0;">— any distinguishing features</span></label>
+          <textarea id="item-desc" class="form-field" placeholder="Colour, size, brand, markings, etc." maxlength="300"></textarea>
+        </div>
+
+        <!-- Row: location + date -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+          <div>
+            <label class="form-label" for="item-location">Where was it lost? <span style="color:#b91c1c;">*</span></label>
+            <input id="item-location" type="text" class="form-field" placeholder="e.g. Pool changing room" maxlength="80" />
+            <p id="location-error" style="font-size:0.78rem;color:#b91c1c;margin-top:5px;display:none;">Please enter a location.</p>
+          </div>
+          <div>
+            <label class="form-label" for="item-date">Date lost <span style="color:#b91c1c;">*</span></label>
+            <input id="item-date" type="date" class="form-field" />
+            <p id="date-error" style="font-size:0.78rem;color:#b91c1c;margin-top:5px;display:none;">Please select a date.</p>
+          </div>
+        </div>
+
+        <!-- Contact email -->
+        <div style="margin-bottom:24px;">
+          <label class="form-label" for="item-contact">Your email <span style="color:#b91c1c;">*</span></label>
+          <input id="item-contact" type="email" class="form-field" placeholder="you@example.com" />
+          <p id="contact-error" style="font-size:0.78rem;color:#b91c1c;margin-top:5px;display:none;">Please enter a valid email address.</p>
+        </div>
+
+        <!-- Footer -->
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:4px;border-top:1px solid rgba(29,89,57,0.08);">
+          <button id="step2-back" class="btn-secondary" style="gap:6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+            Back
+          </button>
+          <button id="step2-submit" class="btn-primary">
+            Submit Report
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Step 3: Success ───────────────────────────────────── -->
+      <div class="modal-step" id="step-success" style="padding:40px 28px 40px;text-align:center;">
+        <div style="width:64px;height:64px;border-radius:20px;background:rgba(34,197,94,0.12);border:2px solid rgba(34,197,94,0.25);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h3 style="font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700;color:#0D1B0F;letter-spacing:-0.03em;margin-bottom:8px;">Report Submitted!</h3>
+        <p style="font-size:0.92rem;color:#5a7560;line-height:1.65;max-width:380px;margin:0 auto 28px;">Your lost item report has been posted. We'll notify you by email if a match is found. Check your inbox for a confirmation.</p>
+        <button id="success-close" class="btn-primary" style="margin:0 auto;">
+          Done
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SCRIPTS ─────────────────────────────────────────────────── -->
+  <script>
+    // Mobile menu toggle
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Scroll-triggered fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ── Find Modal ──────────────────────────────────────────────
+    const FIND_ITEMS = [
+      { id:1, name:'Blue Speedo Swim Shorts', category:'Swim Wear', location:'Pool changing room', date:'2026-05-26', color:'#d1eadb', text:'#1d5939', emoji:'🩱' },
+      { id:2, name:'Green Hydro Flask Bottle', category:'Bottles',  location:'Gym, Locker Area',  date:'2026-05-25', color:'#d4edda', text:'#1d5939', emoji:'🍶' },
+      { id:3, name:'Navy Blue Sweater',        category:'Sweaters',  location:'Library, 2nd Floor', date:'2026-05-24', color:'#dce9ff', text:'#4f46e5', emoji:'🧥' },
+      { id:4, name:'Red Swimsuit (Ladies)',    category:'Swim Wear', location:'Aquatic Centre',    date:'2026-05-23', color:'#fde9d4', text:'#b45309', emoji:'👙' },
+      { id:5, name:'Grey Hoodie Sweater',      category:'Sweaters',  location:'Cafeteria',         date:'2026-05-22', color:'#f0f0f0', text:'#374a3a', emoji:'👕' },
+      { id:6, name:'White Polo Shirt',         category:'Clothing',  location:'Sports Hall',       date:'2026-05-21', color:'#f5f5f5', text:'#374a3a', emoji:'👔' },
+      { id:7, name:'Stainless Steel Bottle',   category:'Bottles',   location:'Classroom B-12',    date:'2026-05-20', color:'#e8e8e8', text:'#374a3a', emoji:'🧴' },
+      { id:8, name:'Kids School Uniform Shirt',category:'Clothing',  location:'Reception Desk',    date:'2026-05-19', color:'#fef3c7', text:'#b45309', emoji:'👕' },
+    ];
+
+    const findModal       = document.getElementById('find-modal');
+    const findSearchInput = document.getElementById('find-search-input');
+    const findSearchClear = document.getElementById('find-search-clear');
+    const findResults     = document.getElementById('find-results');
+    const findCount       = document.getElementById('find-results-count');
+    let activeFindCat     = 'All';
+
+    function openFindModal() {
+      activeFindCat = 'All';
+      findSearchInput.value = '';
+      findSearchClear.style.display = 'none';
+      document.querySelectorAll('.find-cat-chip').forEach(c => c.classList.toggle('active', c.dataset.findCat === 'All'));
+      renderFindResults();
+      findModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => findSearchInput.focus(), 300);
+    }
+
+    function closeFindModal() {
+      findModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function renderFindResults() {
+      const q = findSearchInput.value.trim().toLowerCase();
+      const filtered = FIND_ITEMS.filter(item => {
+        const catMatch = activeFindCat === 'All' || item.category === activeFindCat;
+        const textMatch = !q || item.name.toLowerCase().includes(q) || item.location.toLowerCase().includes(q);
+        return catMatch && textMatch;
+      });
+
+      const total = activeFindCat === 'All' ? FIND_ITEMS.length : FIND_ITEMS.filter(i => i.category === activeFindCat).length;
+      findCount.textContent = activeFindCat === 'All'
+        ? `Showing all ${filtered.length} item${filtered.length !== 1 ? 's' : ''}`
+        : `${filtered.length} of ${total} item${total !== 1 ? 's' : ''} in "${activeFindCat}"`;
+
+      if (filtered.length === 0) {
+        findResults.innerHTML = `<div class="find-empty"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#9ab0a0" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><p style="font-size:0.88rem;font-weight:600;color:#9ab0a0;margin-bottom:4px;">No items found</p><p style="font-size:0.8rem;color:#b8cbbf;">Try a different category or search term.</p></div>`;
+        return;
+      }
+
+      findResults.innerHTML = filtered.map(item => `
+        <div class="find-result-card" role="button" tabindex="0" aria-label="${item.name}">
+          <div class="find-result-img" style="background:${item.color};display:flex;align-items:center;justify-content:center;font-size:1.6rem;">${item.emoji}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+              <p style="font-family:'Fraunces',serif;font-size:0.98rem;font-weight:700;color:#0D1B0F;letter-spacing:-0.02em;line-height:1.25;">${item.name}</p>
+              <span style="flex-shrink:0;font-size:0.68rem;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(54,138,93,0.1);color:#1d5939;border:1px solid rgba(54,138,93,0.2);letter-spacing:0.04em;text-transform:uppercase;">Found</span>
+            </div>
+            <p style="font-size:0.78rem;color:#5a7560;margin-top:3px;">${item.location}</p>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:6px;">
+              <span style="font-size:0.72rem;background:rgba(29,89,57,0.07);color:#1d5939;padding:2px 8px;border-radius:6px;font-weight:600;">${item.category}</span>
+              <span style="font-size:0.72rem;color:#9ab0a0;">${new Date(item.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</span>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+
+    document.querySelectorAll('.open-find-modal').forEach(btn => {
+      btn.addEventListener('click', e => { e.preventDefault(); openFindModal(); });
+    });
+    document.getElementById('find-modal-close').addEventListener('click', closeFindModal);
+    findModal.addEventListener('click', e => { if (e.target === findModal) closeFindModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && findModal.classList.contains('open')) closeFindModal(); });
+
+    document.querySelectorAll('.find-cat-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        activeFindCat = chip.dataset.findCat;
+        document.querySelectorAll('.find-cat-chip').forEach(c => c.classList.toggle('active', c === chip));
+        renderFindResults();
+      });
+    });
+
+    findSearchInput.addEventListener('input', () => {
+      findSearchClear.style.display = findSearchInput.value ? 'block' : 'none';
+      renderFindResults();
+    });
+    findSearchClear.addEventListener('click', () => {
+      findSearchInput.value = '';
+      findSearchClear.style.display = 'none';
+      findSearchInput.focus();
+      renderFindResults();
+    });
+
+    // ── Report Modal ────────────────────────────────────────────
+    const modal       = document.getElementById('report-modal');
+    const modalCard   = document.getElementById('modal-card');
+    const step1El     = document.getElementById('step-1');
+    const step2El     = document.getElementById('step-2');
+    const stepSuccess = document.getElementById('step-success');
+    const progress    = document.getElementById('modal-progress');
+    const subtitle    = document.getElementById('modal-subtitle');
+    const dot1        = document.getElementById('dot-1');
+    const dot2        = document.getElementById('dot-2');
+
+    let selectedCategory = null;
+    let uploadedFiles = [];
+
+    function openModal() {
+      resetModal();
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => document.getElementById('modal-close').focus(), 300);
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function resetModal() {
+      selectedCategory = null;
+      uploadedFiles = [];
+      document.querySelectorAll('.cat-item').forEach(c => { c.classList.remove('selected'); c.setAttribute('aria-pressed','false'); });
+      document.getElementById('cat-error').style.display = 'none';
+      document.getElementById('item-name').value = '';
+      document.getElementById('item-desc').value = '';
+      document.getElementById('item-location').value = '';
+      document.getElementById('item-date').value = '';
+      document.getElementById('item-contact').value = '';
+      ['name-error','location-error','date-error','contact-error'].forEach(id => document.getElementById(id).style.display = 'none');
+      renderPreviews();
+      showStep(1);
+    }
+
+    function showStep(n) {
+      step1El.classList.remove('active');
+      step2El.classList.remove('active');
+      stepSuccess.classList.remove('active');
+      if (n === 1) {
+        step1El.classList.add('active');
+        progress.style.width = '50%';
+        subtitle.textContent = 'Step 1 of 2 — Choose a category';
+        dot1.classList.add('active'); dot2.classList.remove('active');
+      } else if (n === 2) {
+        step2El.classList.add('active');
+        progress.style.width = '100%';
+        subtitle.textContent = 'Step 2 of 2 — Upload a photo & fill in details';
+        dot1.classList.remove('active'); dot2.classList.add('active');
+        document.getElementById('selected-cat-badge').textContent = selectedCategory;
+        // default date to today
+        if (!document.getElementById('item-date').value) {
+          document.getElementById('item-date').value = new Date().toISOString().split('T')[0];
+        }
+      } else {
+        stepSuccess.classList.add('active');
+        progress.style.width = '100%';
+        subtitle.textContent = 'Report submitted successfully';
+      }
+      modalCard.scrollTop = 0;
+    }
+
+    // Open triggers
+    document.querySelectorAll('.open-report-modal').forEach(btn => {
+      btn.addEventListener('click', e => { e.preventDefault(); openModal(); });
+    });
+
+    // Close
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('success-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+    // Category selection
+    document.querySelectorAll('.cat-item').forEach(item => {
+      const select = () => {
+        document.querySelectorAll('.cat-item').forEach(c => { c.classList.remove('selected'); c.setAttribute('aria-pressed','false'); });
+        item.classList.add('selected');
+        item.setAttribute('aria-pressed','true');
+        selectedCategory = item.dataset.category;
+        document.getElementById('cat-error').style.display = 'none';
+      };
+      item.addEventListener('click', select);
+      item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); } });
+    });
+
+    // Step 1 → Step 2
+    document.getElementById('step1-next').addEventListener('click', () => {
+      if (!selectedCategory) {
+        document.getElementById('cat-error').style.display = 'block';
+        return;
+      }
+      showStep(2);
+    });
+
+    // Step 2 → Step 1
+    document.getElementById('step2-back').addEventListener('click', () => showStep(1));
+    document.getElementById('change-cat-btn').addEventListener('click', () => showStep(1));
+
+    // ── Image upload ─────────────────────────────────────────────
+    const dropZone   = document.getElementById('drop-zone');
+    const fileInput  = document.getElementById('file-input');
+    const previewGrid = document.getElementById('preview-grid');
+
+    function addFiles(newFiles) {
+      const remaining = 3 - uploadedFiles.length;
+      const toAdd = Array.from(newFiles).slice(0, remaining);
+      toAdd.forEach(f => {
+        if (f.size > 5 * 1024 * 1024) return; // skip > 5MB
+        if (!f.type.startsWith('image/')) return;
+        uploadedFiles.push(f);
+      });
+      renderPreviews();
+    }
+
+    function renderPreviews() {
+      if (uploadedFiles.length === 0) {
+        previewGrid.style.display = 'none';
+        document.getElementById('drop-zone-content').style.display = '';
+        fileInput.disabled = false;
+      } else {
+        previewGrid.style.display = 'flex';
+        document.getElementById('drop-zone-content').style.display = uploadedFiles.length >= 3 ? 'none' : '';
+        fileInput.disabled = uploadedFiles.length >= 3;
+        previewGrid.innerHTML = '';
+        uploadedFiles.forEach((file, idx) => {
+          const url = URL.createObjectURL(file);
+          const thumb = document.createElement('div');
+          thumb.className = 'preview-thumb';
+          thumb.innerHTML = `<img src="${url}" alt="Preview ${idx+1}" /><button class="remove-thumb" aria-label="Remove image" data-idx="${idx}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`;
+          previewGrid.appendChild(thumb);
+        });
+        previewGrid.querySelectorAll('.remove-thumb').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            uploadedFiles.splice(parseInt(btn.dataset.idx), 1);
+            renderPreviews();
+          });
+        });
+      }
+    }
+
+    fileInput.addEventListener('change', () => { addFiles(fileInput.files); fileInput.value = ''; });
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragging'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragging'));
+    dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.classList.remove('dragging'); addFiles(e.dataTransfer.files); });
+
+    // ── Submit ───────────────────────────────────────────────────
+    document.getElementById('step2-submit').addEventListener('click', () => {
+      let valid = true;
+      const name    = document.getElementById('item-name').value.trim();
+      const loc     = document.getElementById('item-location').value.trim();
+      const date    = document.getElementById('item-date').value;
+      const contact = document.getElementById('item-contact').value.trim();
+
+      const nameErr    = document.getElementById('name-error');
+      const locErr     = document.getElementById('location-error');
+      const dateErr    = document.getElementById('date-error');
+      const contactErr = document.getElementById('contact-error');
+
+      nameErr.style.display    = (!name)    ? 'block' : 'none'; if (!name)    valid = false;
+      locErr.style.display     = (!loc)     ? 'block' : 'none'; if (!loc)     valid = false;
+      dateErr.style.display    = (!date)    ? 'block' : 'none'; if (!date)    valid = false;
+      contactErr.style.display = (!contact || !contact.includes('@')) ? 'block' : 'none';
+      if (!contact || !contact.includes('@')) valid = false;
+
+      if (!valid) return;
+      showStep('success');
+    });
+  </script>
+
+</body>
+</html>
